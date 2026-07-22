@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   sbom:
-    uses: saml-test-integrations/sbom-test/blob/main/.github/workflows/sbom.yml@80e3e3a689cf2385a2080bcab2c379100bafc769  #mozilla/ssdlc-actions/.github/workflows/ssdlc-sbom.yml@5cc2b20e42d53d1643853f12244fbec9ed2f2e0c
+    uses: saml-test-integrations/sbom-test/.github/workflows/sbom.yml@80e3e3a689cf2385a2080bcab2c379100bafc769  #mozilla/ssdlc-actions/.github/workflows/ssdlc-sbom.yml@5cc2b20e42d53d1643853f12244fbec9ed2f2e0c
     with:
       sbom_name: ${{ github.event.release.tag_name || github.sha }}
 
