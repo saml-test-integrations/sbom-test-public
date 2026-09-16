@@ -29,6 +29,11 @@ on:
       - 'release/**'
 
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag, or commit to scan
+        required: true
+        type: string
 
 permissions:
   actions: read
