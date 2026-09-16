@@ -41,7 +41,7 @@ permissions:
 
 jobs:
   sbom:
-    uses: saml-test-integrations/sbom-test-public/.github/workflows/sbom.yml@main
+    uses: saml-test-integrations/sbom-test/.github/workflows/sbom.yml@main
     with:
       sbom_name: ${{ github.event.release.tag_name || github.sha }}
       ref: ${{ github.event.release.tag_name || github.ref }}
