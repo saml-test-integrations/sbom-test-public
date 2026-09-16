@@ -1,11 +1,33 @@
+# name: ssdlc-sbom
+
+# on:
+#   release:
+#     types: [published]
+#   push:
+#     branches:
+#       - 'release/**' # branch must match this pattern e.g release/v1.0.0
+#   workflow_dispatch:
+
+# permissions:
+#   actions: read
+#   contents: write
+
+# jobs:
+#   sbom:
+#     uses: saml-test-integrations/sbom-test/.github/workflows/sbom.yml@main  #mozilla/ssdlc-actions/.github/workflows/ssdlc-sbom.yml@5cc2b20e42d53d1643853f12244fbec9ed2f2e0c
+#     with:
+#       sbom_name: ${{ github.event.release.tag_name || github.sha }}
+
 name: ssdlc-sbom
 
 on:
   release:
     types: [published]
+
   push:
     branches:
-      - 'release/**' # branch must match this pattern e.g release/v1.0.0
+      - 'release/**'
+
   workflow_dispatch:
 
 permissions:
@@ -14,8 +36,8 @@ permissions:
 
 jobs:
   sbom:
-    uses: saml-test-integrations/sbom-test/.github/workflows/sbom.yml@main  #mozilla/ssdlc-actions/.github/workflows/ssdlc-sbom.yml@5cc2b20e42d53d1643853f12244fbec9ed2f2e0c
+    uses: saml-test-integrations/sbom-test-public/.github/workflows/sbom.yml@main
     with:
       sbom_name: ${{ github.event.release.tag_name || github.sha }}
-
-      
+      ref: ${{ github.event.release.tag_name || github.ref }}
+      include_submodules: true
